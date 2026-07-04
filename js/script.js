@@ -25,6 +25,50 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('scroll', toggleHeader);
 
     // ------------------------------------------------------------------
+    // Main nav: mobile toggle + submenu accordion
+    // ------------------------------------------------------------------
+    var navToggle = document.getElementById('navToggle');
+    var mainNav = document.getElementById('mainNav');
+    var submenuParent = document.querySelector('.has-submenu');
+    var submenuTrigger = document.querySelector('.submenu-trigger');
+
+    function closeNav() {
+        navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
+        mainNav.classList.remove('nav-open');
+        if (submenuParent) submenuParent.classList.remove('open');
+    }
+
+    navToggle.addEventListener('click', function () {
+        var isOpen = mainNav.classList.toggle('nav-open');
+        navToggle.classList.toggle('active', isOpen);
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        if (!isOpen && submenuParent) submenuParent.classList.remove('open');
+    });
+
+    if (submenuTrigger) {
+        submenuTrigger.addEventListener('click', function (e) {
+            if (window.innerWidth <= 991) {
+                e.preventDefault();
+                submenuParent.classList.toggle('open');
+            }
+        });
+    }
+
+    mainNav.querySelectorAll('.nav-list > li > a:not(.submenu-trigger)').forEach(function (link) {
+        link.addEventListener('click', closeNav);
+    });
+    mainNav.querySelectorAll('.submenu a').forEach(function (link) {
+        link.addEventListener('click', closeNav);
+    });
+
+    document.addEventListener('click', function (e) {
+        if (mainNav.classList.contains('nav-open') && !mainNav.contains(e.target) && !navToggle.contains(e.target)) {
+            closeNav();
+        }
+    });
+
+    // ------------------------------------------------------------------
     // Hero Swiper carousel
     // ------------------------------------------------------------------
     var TOTAL_SLIDES = document.querySelectorAll('.hero-swiper .swiper-slide').length;
