@@ -29,31 +29,34 @@ document.addEventListener('DOMContentLoaded', function () {
     // ------------------------------------------------------------------
     var navToggle = document.getElementById('navToggle');
     var mainNav = document.getElementById('mainNav');
-    var submenuParent = document.querySelector('.has-submenu');
-    var submenuTrigger = document.querySelector('.submenu-trigger');
+    var submenuParents = mainNav.querySelectorAll('.has-submenu');
 
     function closeNav() {
         navToggle.classList.remove('active');
         navToggle.setAttribute('aria-expanded', 'false');
         mainNav.classList.remove('nav-open');
-        if (submenuParent) submenuParent.classList.remove('open');
+        submenuParents.forEach(function (li) { li.classList.remove('open'); });
     }
 
     navToggle.addEventListener('click', function () {
         var isOpen = mainNav.classList.toggle('nav-open');
         navToggle.classList.toggle('active', isOpen);
         navToggle.setAttribute('aria-expanded', String(isOpen));
-        if (!isOpen && submenuParent) submenuParent.classList.remove('open');
+        if (!isOpen) submenuParents.forEach(function (li) { li.classList.remove('open'); });
     });
 
-    if (submenuTrigger) {
-        submenuTrigger.addEventListener('click', function (e) {
+    submenuParents.forEach(function (li) {
+        var trigger = li.querySelector('.submenu-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', function (e) {
             if (window.innerWidth <= 991) {
                 e.preventDefault();
-                submenuParent.classList.toggle('open');
+                var wasOpen = li.classList.contains('open');
+                submenuParents.forEach(function (other) { other.classList.remove('open'); });
+                if (!wasOpen) li.classList.add('open');
             }
         });
-    }
+    });
 
     mainNav.querySelectorAll('.nav-list > li > a:not(.submenu-trigger)').forEach(function (link) {
         link.addEventListener('click', closeNav);
