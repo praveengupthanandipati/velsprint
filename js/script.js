@@ -133,4 +133,30 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    // ------------------------------------------------------------------
+    // Testimonials Swiper carousel
+    // ------------------------------------------------------------------
+    new Swiper('.testimonial-swiper', {
+        loop: true,
+        speed: 700,
+        spaceBetween: 24,
+        slidesPerView: 1,
+        autoplay: {
+            delay: 5000,
+            disableOnInteraction: false
+        },
+        pagination: {
+            el: '.testimonial-pagination',
+            clickable: true
+        },
+        navigation: {
+            nextEl: '.testimonial-next',
+            prevEl: '.testimonial-prev'
+        },
+        breakpoints: {
+            768: { slidesPerView: 2 },
+            1200: { slidesPerView: 3 }
+        }
+    });
+
 });
